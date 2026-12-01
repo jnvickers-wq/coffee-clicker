@@ -249,7 +249,7 @@ const CONFIG = {
   defaultShopPin: "1111",       // the girls' shared PIN (change it in Setup)
   defaultManagerPin: "9999",    // SVP of Printing (change it in Setup)
   resetPins: false,             // forgot a PIN? set true, upload, open once (PINs go back to the two above), then set false and upload again
-  sync: { url: "", key: "2r1Kx6Tyqu2azV6EjtJiCZJ8", everySeconds: 30 },   // url can also be pasted in Setup
+  sync: { url: "https://script.google.com/macros/s/AKfycbyLB9wGxA_QhYV69JlE6V5X3_PKjNSt9vO2QnJ7VXHkaTRZFioQtgvs-Wmqj9wxy2cT/exec", key: "2r1Kx6Tyqu2azV6EjtJiCZJ8", everySeconds: 30 },   // url can also be pasted in Setup
   lowAt: 2,                     // "Only 2 left" at this many or fewer
   lines: { HOT: "Hot", ICE: "Iced", BAK: "Baked", EXT: "Extras" },
   /* One entry per tile. A tile with "variants" opens a picker (the mug). */
@@ -342,6 +342,7 @@ let db = blank(), set = { shopPin: CONFIG.defaultShopPin, mgrPin: CONFIG.default
 try {
   const r = localStorage.getItem(KEY); if (r) db = Object.assign(blank(), JSON.parse(r));
   const s = localStorage.getItem(SKEY); if (s) set = Object.assign(set, JSON.parse(s));
+  if (!set.syncUrl && CONFIG.sync.url) set.syncUrl = CONFIG.sync.url;   // a URL put in the file fills in a blank Setup field
   if (CONFIG.resetPins) { set.shopPin = CONFIG.defaultShopPin; set.mgrPin = CONFIG.defaultManagerPin; localStorage.setItem(SKEY, JSON.stringify(set)); }
   localStorage.setItem(KEY + "-test", "1"); localStorage.removeItem(KEY + "-test");
 } catch (e) { canSave = false; }
