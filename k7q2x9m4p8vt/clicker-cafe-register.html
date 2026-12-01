@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Register">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>Register</title>
+<!-- ==========================================================================
+     CLICKER CAFE BOOTH REGISTER (v2, Nov 29 2026)
+     Built for the Marketplace: the girls run it on their own.
+     Girls:  shop PIN  -> Open register, Sale, Return, Dashboard, Close register.
+     SVP of Printing: manager PIN -> Setup (stock, PINs, Sheet link, backup).
+     Private: family use only. First names/titles only. No personal info.
+   ========================================================================== -->
+<style id="theme">
+/* THEME (EDIT ME): the founders' palette. Everything below uses these names. */
+:root{
+  --milk-foam:#FFFEFC; --strawberry-milk:#FFD4DE; --rose-latte:#E491A5; --mocha:#8A6A4F; --espresso:#3B2A26;
+  --espresso-2:#4A3631; --board-btn:#5C4640; --board-line:#76605A;
+  --soft:#F5EFED; --line:#ECE1DE; --white:#FFFFFF; --blush:#FFB8C8; --berry:#A8445F;
+  --stick-top:#EBCB92; --stick-bottom:#D9AE6A; --stick-edge:#B88B4A;
+  --tint-HOT:#EFE4DB; --tint-ICE:#FFE4EA; --tint-BAK:#F8E6D6; --tint-EXT:#EFEAE3;
+  --scrim:rgba(40,26,23,.65);
+  --bg:var(--milk-foam); --ink:var(--espresso); --accent:var(--rose-latte); --pink:var(--strawberry-milk); --alert:var(--berry);
+  --font-display:"Fredoka","Chalkboard SE","Marker Felt","Avenir Next Rounded",ui-rounded,system-ui,sans-serif;
+  --font-body:"Nunito","Avenir Next",-apple-system,system-ui,sans-serif;
+}
+</style>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:auto;user-select:auto}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:19px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+#app{height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.disp{font-family:var(--font-display);font-weight:600}
+/* lock screen */
+.lock{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--espresso-2);color:var(--milk-foam);text-align:center;position:relative}
+.lock .cup{width:120px;height:104px}
+.lock h1{font-family:var(--font-display);font-weight:600;font-size:50px;margin:0;letter-spacing:.02em}
+.pill{display:inline-block;padding:6px 16px;border-radius:999px;border:1px solid var(--board-line);font-size:17px;font-weight:800}
+.pill.open{background:var(--rose-latte);border-color:var(--rose-latte);color:var(--ink)}
+.lock .ask{font-size:21px;font-weight:700;margin-top:6px}
+.dots{display:flex;gap:18px;height:30px;margin:4px 0}
+.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--milk-foam)}
+.dots i.on{background:var(--milk-foam)}
+.msg{min-height:26px;font-size:19px;color:var(--blush);font-weight:700}
+.pad{display:grid;grid-template-columns:repeat(3,96px);gap:12px}
+.pad button{height:76px;border-radius:16px;background:var(--board-btn);color:var(--milk-foam);font-size:32px;font-weight:700;border:1px solid var(--board-line)}
+.pad button:active{background:var(--milk-foam);color:var(--ink)}
+.lock .corner{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));right:20px;display:flex;gap:10px}
+.lock .corner button{min-height:52px;padding:0 18px;border-radius:12px;border:1px solid var(--board-line);color:var(--milk-foam);font-weight:700;font-size:17px}
+.note{max-width:560px;margin-top:8px;padding:8px 14px;border-radius:10px;background:#6B2E3F;font-size:16px}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+/* header */
+.screen{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ink);color:var(--milk-foam);flex:none}
+header .cup{width:46px;height:40px;flex:none}
+header h2{font-family:var(--font-display);font-weight:600;font-size:25px;margin:0;white-space:nowrap}
+header .sub{font-size:15px;opacity:.75;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{min-height:52px;padding:0 15px;border-radius:12px;border:1px solid var(--board-line);color:var(--milk-foam);font-size:17px;font-weight:800;white-space:nowrap}
+.hb:active{background:var(--board-btn)}
+.hb.hot{background:var(--rose-latte);border-color:var(--rose-latte);color:var(--ink)}
+.chipsync{font-size:14px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.chipsync.ok{opacity:.75}.chipsync.wait{background:var(--pink);color:var(--ink)}.chipsync.busy{background:var(--board-btn)}
+.banner{padding:12px 18px;font-weight:800;font-size:18px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex:none}
+.banner.bad{background:var(--alert);color:#fff}.banner .btn{color:var(--ink);flex:none}.banner.low{background:var(--pink)}
+/* sale */
+.reg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 350px}
+.grid{overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:min-content;gap:12px;align-content:start}
+.tile{border-radius:16px;padding:10px 8px 12px;text-align:center;position:relative;border:1px solid var(--line);min-height:182px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.tile:active{filter:brightness(.95)}
+.tile.HOT{background:var(--tint-HOT)}.tile.ICE{background:var(--tint-ICE)}.tile.BAK{background:var(--tint-BAK)}.tile.EXT{background:var(--tint-EXT)}
+.tile.out{opacity:.5}
+.tile .pic{width:88px;height:88px}
+.tile .pic svg{width:100%;height:100%}
+.tile b{display:block;font-size:19px;font-weight:800;line-height:1.15;margin-top:4px}
+.tile .price{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--mocha);margin-top:2px}
+.tile .left{font-size:13px;font-weight:700;opacity:.55;margin-top:2px}
+.tile .line{position:absolute;top:8px;left:10px;font-size:11px;font-weight:800;letter-spacing:.12em;opacity:.55}
+.tile .qty{position:absolute;top:6px;right:6px;min-width:32px;height:32px;padding:0 9px;border-radius:16px;background:var(--ink);color:var(--milk-foam);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;margin-top:4px}
+.tag.low{background:var(--pink)}.tag.out{background:var(--alert);color:#fff}
+.cart{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--white)}
+.cart h3{margin:0;padding:14px 18px 4px;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha)}
+.lines{flex:1;overflow:auto;padding:0 16px}
+.empty{padding:36px 8px;text-align:center;font-size:19px;opacity:.55;line-height:1.4}
+.cl{display:grid;grid-template-columns:44px 1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cl .mini{width:44px;height:44px}.cl .mini svg{width:100%;height:100%}
+.cl .n{font-weight:800;font-size:17px;line-height:1.2}
+.cl .t{font-weight:800;font-size:18px;text-align:right}
+.cl .step{grid-column:2/4;display:flex;align-items:center;gap:8px}
+.step button{width:48px;height:44px;border-radius:12px;border:1px solid var(--line);font-size:24px;font-weight:700;background:var(--white)}
+.step span{min-width:26px;text-align:center;font-weight:800;font-size:19px}
+.foot{padding:12px 16px 16px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;margin-bottom:10px}
+.total b{font-family:var(--font-display);font-weight:600;font-size:44px}
+.big{width:100%;min-height:72px;border-radius:16px;background:var(--accent);font-size:26px;font-weight:800}
+.big:disabled{background:var(--soft);color:#A8968F}
+.linkb{display:block;margin:6px auto 0;min-height:42px;text-decoration:underline;opacity:.6;font-size:16px}
+/* closed home */
+.home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+.home .cup{width:140px;height:121px;color:var(--ink)}
+.hero{width:min(460px,100%);min-height:124px;border-radius:20px;background:var(--ink);color:var(--milk-foam);font-family:var(--font-display);font-size:42px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.hero small{font-family:var(--font-body);font-size:17px;font-weight:600;opacity:.8}
+.row2{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{min-height:60px;border-radius:14px;background:var(--soft);font-size:20px;font-weight:800;padding:0 18px}
+.btn:active{filter:brightness(.95)}
+.btn.go{background:var(--ink);color:var(--milk-foam)}.btn.pink{background:var(--pink)}.btn.bad{background:var(--alert);color:#fff}.btn.wh{background:var(--white);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+/* modal */
+#modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:var(--scrim);z-index:9;padding:14px}
+#modal.show{display:flex}
+.card{background:var(--white);border-radius:20px;padding:22px;width:100%;max-width:560px;max-height:100%;overflow:auto;text-align:center}
+.card.wide{max-width:860px}
+.card h3{font-size:27px;font-weight:800;margin:0 0 6px}
+.card h3.disp{font-size:38px}
+.card p{margin:6px 0}
+.hint{font-size:16px;opacity:.65}
+.money{font-family:var(--font-display);font-weight:600;font-size:56px;margin:2px 0}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}
+.npad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.npad button{min-height:62px;border-radius:12px;border:1px solid var(--line);font-size:28px;font-weight:700;background:var(--white)}
+.npad button:active{background:var(--soft)}
+.sticks{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0;min-height:44px}
+.stick{width:11px;height:42px;border-radius:6px;background:linear-gradient(var(--stick-top),var(--stick-bottom));border:1px solid var(--stick-edge)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left;align-items:start}
+.kv{display:grid;grid-template-columns:1fr auto}
+.kv span,.kv b{padding:8px 0;border-bottom:1px solid var(--line);font-size:18px}.kv b{text-align:right;padding-left:12px}.kv b .chip{padding:3px 12px}
+.kv .em{font-size:21px;font-weight:800}
+.change{margin-top:14px;padding:16px;border-radius:16px;background:var(--soft);text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:19px}
+.change.on{background:var(--pink)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.err{color:var(--alert);font-weight:800}
+/* mug picker */
+.mugs{display:grid;grid-template-columns:110px repeat(3,1fr);gap:10px;align-items:center;margin-top:10px}
+.mugs .hd{font-weight:800;font-size:17px;color:var(--mocha)}
+.mugs .fl{font-weight:800;font-size:19px;text-align:left}
+.mugb{border-radius:16px;border:1px solid var(--line);background:var(--white);padding:8px 4px}
+.mugb:active{background:var(--soft)}
+.mugb svg{width:96px;height:96px;display:block;margin:0 auto}
+.mugb small{display:block;font-size:14px;font-weight:700;opacity:.6}
+.mugb small.out{color:var(--alert);opacity:1}
+/* choices */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choice{min-height:84px;border-radius:14px;border:1px solid var(--line);background:var(--white);font-size:20px;font-weight:800;padding:8px}
+.choice small{display:block;font-size:14px;font-weight:600;opacity:.65;margin-top:3px}
+.choice.on{background:var(--ink);color:var(--milk-foam);border-color:var(--ink)}
+.choice.on.no{background:var(--alert);border-color:var(--alert)}
+.listb{display:block;width:100%;text-align:left;min-height:64px;border-radius:12px;border:1px solid var(--line);padding:10px 16px;margin-bottom:8px;font-size:18px;background:var(--white)}
+.listb small{display:block;opacity:.65;font-size:15px}
+.rl{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);text-align:left}
+.rl .mini svg{width:44px;height:44px;display:block}
+.rl b{font-size:18px}.rl small{display:block;opacity:.6;font-size:14px}
+/* shelf count */
+.sc{display:grid;grid-template-columns:48px 1fr auto;gap:6px 12px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);text-align:left}
+.sc .mini svg{width:48px;height:48px;display:block}
+.sc b{font-size:18px}.sc small{display:block;font-size:14px;opacity:.65}
+.sc .acts{display:flex;gap:8px;align-items:center}
+.sc .why{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sb{min-height:50px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:800;font-size:17px}
+.sb.ok{background:var(--ink);color:var(--milk-foam)}
+.sb.on{background:var(--ink);color:var(--milk-foam)}
+.chip{display:inline-block;white-space:nowrap;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;background:var(--soft)}
+.chip.ok{background:#E3EFDC}.chip.low{background:var(--pink)}.chip.bad{background:var(--alert);color:#fff}
+/* dashboard */
+.tabs{display:flex;gap:4px;padding:6px 14px 0;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}
+.tabs button{min-height:54px;padding:0 18px;font-size:19px;font-weight:800;opacity:.55;border-bottom:3px solid transparent}
+.tabs button.on{opacity:1;border-bottom-color:var(--ink)}
+.body{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-family:var(--font-display);font-weight:600;font-size:44px;line-height:1.1}
+.stat span{font-size:15px;font-weight:800;opacity:.65}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;font-size:22px;font-weight:800}
+.star{display:flex;align-items:center;gap:16px;text-align:left}
+.star .pic{width:96px;height:96px;flex:none}.star .pic svg{width:100%;height:100%}
+.star b{font-family:var(--font-display);font-weight:600;font-size:32px;display:block}
+.bars .br{display:grid;grid-template-columns:40px minmax(150px,230px) 1fr 90px;gap:10px;align-items:center;padding:6px 0}
+.bars .br .mini svg{width:38px;height:38px;display:block}
+.bars .br .nm{font-weight:800;font-size:17px}
+.bars .br .track{height:22px;border-radius:11px;background:var(--soft);overflow:hidden}
+.bars .br .fill{height:100%;border-radius:11px;background:var(--rose-latte)}
+.bars .br .v{font-weight:800;text-align:right;font-size:17px}
+.stock{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.sk{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;align-items:center;gap:10px;text-align:left}
+.sk .mini svg{width:46px;height:46px;display:block}
+.sk b{display:block;font-size:16px;line-height:1.2}
+.sk .on{font-family:var(--font-display);font-weight:600;font-size:30px;margin-left:auto}
+.sk.low{background:var(--pink)}.sk.out{background:#F6D9DF}
+.dayb{display:block;width:100%;text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);font-size:18px}
+.dayb small{display:block;opacity:.65;font-size:15px}
+/* report */
+.rep{text-align:left}
+.rep h4{font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mocha);margin:16px 0 4px}
+/* setup */
+.trow{display:grid;grid-template-columns:48px 1fr 90px 90px 90px 110px 190px;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);text-align:center;font-size:18px}
+.trow.head{font-size:13px;font-weight:800;opacity:.6;letter-spacing:.05em;text-transform:uppercase}
+.trow .nm{text-align:left;font-weight:800}.trow .nm small{display:block;font-weight:600;font-size:12px;opacity:.55}
+.trow .mini svg{width:42px;height:42px;display:block}
+.trow .onh{font-family:var(--font-display);font-weight:600;font-size:28px}
+.trow .acts{display:flex;gap:6px;justify-content:flex-end}
+.fld{display:block;text-align:left;margin:10px 0;font-weight:800;font-size:15px}
+.fld input{display:block;width:100%;margin-top:4px;font:inherit;font-size:19px;font-weight:600;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink)}
+code{font-size:.85em;background:var(--soft);padding:1px 6px;border-radius:6px;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--milk-foam);padding:14px 26px;border-radius:999px;font-size:20px;font-weight:800;z-index:20;display:none;max-width:90%;text-align:center}
+/* guide */
+.guide{text-align:left}
+.gs{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.gs i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--milk-foam);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gs b{font-size:19px}.gs p{margin:2px 0 0;font-size:17px;line-height:1.45}
+@media print{
+ html,body{height:auto;overflow:visible;background:#fff}
+ #app,#toast{display:none!important}
+ #modal{position:static;display:block!important;background:none;padding:0}
+ .card{max-width:none!important;max-height:none;padding:0;overflow:visible}
+ .noprint{display:none!important}
+ .gs{break-inside:avoid;padding:6px 0}
+ .gs p{font-size:15px}
+ .gs i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (orientation:portrait){
+ .reg{grid-template-columns:1fr;grid-template-rows:1fr 42%}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .cart{border-left:0;border-top:1px solid var(--line)}
+ header .sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<script>
+/* ============================================================
+   EDIT ME: the menu and starting settings.
+   Prices are whole MP (popsicle sticks). Every SKU is one stock count.
+   PINs and the Sheet link are changed on the Setup screen (manager PIN),
+   not here. These are only the first-time defaults.
+   ============================================================ */
+const CONFIG = {
+  shopName: "Clicker Cafe",
+  unit: "MP",
+  defaultShopPin: "1111",       // the girls' shared PIN (change it in Setup)
+  defaultManagerPin: "9999",    // SVP of Printing (change it in Setup)
+  resetPins: false,             // forgot a PIN? set true, upload, open once (PINs go back to the two above), then set false and upload again
+  sync: { url: "", key: "2r1Kx6Tyqu2azV6EjtJiCZJ8", everySeconds: 30 },   // url can also be pasted in Setup
+  lowAt: 2,                     // "Only 2 left" at this many or fewer
+  lines: { HOT: "Hot", ICE: "Iced", BAK: "Baked", EXT: "Extras" },
+  /* One entry per tile. A tile with "variants" opens a picker (the mug). */
+  tiles: [
+    { id: "TOGO", sku: "HOT-001", name: "To-Go Cup", line: "HOT", price: 12, icon: "togo" },
+    { id: "MUG", name: "Latte Mug", line: "HOT", price: 8, icon: "mug", color: "#C58A4A", art: "heart",
+      flavors: [ { code: "VAN", name: "Vanilla", color: "#DDBB85" }, { code: "MOC", name: "Mocha", color: "#6B4430" }, { code: "CAR", name: "Caramel", color: "#C58A4A" } ],
+      arts:    [ { code: "HRT", name: "Heart" }, { code: "TUL", name: "Tulip" }, { code: "ROS", name: "Rosetta" } ] },
+    { id: "ICV", sku: "ICE-001", name: "Vanilla Iced Coffee", line: "ICE", price: 10, icon: "iced", color: "#D9B98A" },
+    { id: "ICM", sku: "ICE-002", name: "Matcha Iced Coffee", line: "ICE", price: 10, icon: "iced", color: "#8DB36A" },
+    { id: "FRC", sku: "ICE-003", name: "Chocolate Frappe", line: "ICE", price: 12, icon: "frappe", color: "#5A3826" },
+    { id: "FRS", sku: "ICE-004", name: "Strawberry Frappe", line: "ICE", price: 12, icon: "frappe", color: "#F29BB0" },
+    { id: "MOA", sku: "BAK-001", name: "Oat Muffin", line: "BAK", price: 8, icon: "muffin", color: "#C9A26B" },
+    { id: "MCC", sku: "BAK-002", name: "Chocolate Chunk Muffin", line: "BAK", price: 8, icon: "muffin", color: "#5B3A29", chunks: true },
+    { id: "CAR", sku: "EXT-001", name: "Drink Carrier", line: "EXT", price: 8, icon: "carrier", color: "#C8A878" },
+    { id: "SAU", sku: "EXT-002", name: "Saucer", line: "EXT", price: 4, icon: "saucer", color: "#F2EBDD" }
+  ],
+  returnReasons: [
+    { id: "changed-mind", label: "Changed mind", back: true },
+    { id: "wrong-item", label: "Wrong item", back: true },
+    { id: "rang-wrong", label: "Rang it up wrong", back: true },
+    { id: "broken", label: "Broken", back: false }
+  ],
+  drawerReasons: {
+    short: [ { id: "too-much-change", label: "Gave too much change" }, { id: "dropped", label: "Dropped or lost a stick" }, { id: "not-sure", label: "Not sure" } ],
+    over:  [ { id: "too-little-change", label: "Gave too little change" }, { id: "not-sure", label: "Not sure" } ]
+  },
+  shelfReasons: {
+    short: [ { id: "broken", label: "Broken" }, { id: "sample", label: "Gave as a sample" }, { id: "lost", label: "Can't find it" } ],
+    extra: [ { id: "found", label: "Found extra" }, { id: "miscount", label: "Counted wrong before" } ]
+  }
+};
+/* ===================== end of EDIT ME ===================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mp = n => n + " " + CONFIG.unit;
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const localDate = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const fmtTime = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+const fmtDate = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }); };
+
+/* ---------- the menu: every SKU is one stock item ---------- */
+const STOCK = [];
+CONFIG.tiles.forEach(t => {
+  if (t.flavors) t.flavors.forEach(f => t.arts.forEach(a => STOCK.push({ sku: "HOT-002-" + f.code + "-" + a.code, tile: t.id, line: t.line, price: t.price, icon: "mug",
+    color: f.color, art: a.name.toLowerCase(), name: f.name + " " + a.name + " Mug", short: f.name + " · " + a.name, flavor: f, artv: a })));
+  else STOCK.push({ sku: t.sku, tile: t.id, line: t.line, price: t.price, icon: t.icon, color: t.color, chunks: t.chunks, name: t.name, short: t.name });
+});
+const bySku = {}; STOCK.forEach(e => bySku[e.sku] = e);
+const ent = sku => bySku[sku] || { sku, name: sku, short: sku, price: 0, icon: "", line: "EXT" };
+
+/* ---------- pictures (drawn in code, no image files) ---------- */
+const CUP_D = "M72.1 150.0C70.5 153.1 68.6 157.2 67.3 161.5C65.9 165.8 64.9 170.4 64.0 175.5C63.1 180.6 62.3 187.1 62.0 192.0C61.7 196.9 61.7 199.8 62.0 205.0C62.3 210.2 63.3 218.2 64.0 223.0C64.7 227.8 64.8 228.8 66.2 234.0C67.6 239.2 69.3 246.4 72.2 254.0C75.1 261.6 79.3 271.5 83.6 279.5C87.9 287.5 92.6 295.0 97.9 302.0C103.2 309.0 109.4 315.6 115.5 321.5C121.6 327.4 131.8 334.7 134.6 337.4C137.3 340.2 137.7 338.4 132.0 338.0C126.3 337.6 119.9 335.9 100.5 335.0C81.1 334.1 30.4 331.8 15.6 332.8C0.8 333.8 12.7 338.4 11.8 341.0C10.9 343.6 10.3 345.5 10.0 348.5C9.7 351.5 9.2 355.0 10.0 359.0C10.8 363.0 12.5 368.3 14.6 372.5C16.7 376.7 19.8 380.8 22.5 384.0C25.2 387.2 27.6 389.4 30.5 392.0C33.4 394.6 35.4 396.6 40.0 399.7C44.6 402.8 51.9 407.4 58.0 410.8C64.1 414.2 67.6 416.2 76.5 419.9C85.4 423.7 100.6 429.6 111.5 433.3C122.4 437.0 130.8 439.3 142.0 442.2C153.2 445.1 166.8 448.1 179.0 450.5C191.2 452.9 203.1 454.8 215.0 456.5C226.9 458.2 239.6 459.6 250.5 460.5C261.4 461.4 267.4 461.8 280.5 462.0C293.6 462.2 313.8 462.4 329.0 461.5C344.2 460.6 361.3 458.1 372.0 456.5C382.7 454.9 386.0 453.9 393.0 452.2C400.0 450.5 406.6 448.8 414.0 446.3C421.4 443.9 429.9 440.9 437.5 437.5C445.1 434.1 452.2 430.2 459.5 425.9C466.8 421.6 474.0 417.1 481.0 411.7C488.0 406.3 496.7 398.5 501.5 393.5C506.3 388.5 507.9 385.2 509.8 381.5C511.7 377.8 512.7 374.2 513.0 371.0C513.3 367.8 512.3 364.2 511.7 362.0C511.0 359.8 510.2 359.0 509.1 357.5C508.0 356.0 507.0 354.3 505.0 353.0C503.0 351.7 499.2 350.1 497.0 349.4C494.8 348.7 496.2 348.5 492.0 349.0C487.8 349.5 479.7 352.7 472.0 352.5C464.3 352.3 463.0 348.8 446.0 348.0C429.0 347.2 382.8 348.2 370.2 347.9C357.6 347.7 368.1 349.7 370.5 346.5C372.9 343.3 381.3 332.7 384.5 329.0C387.7 325.3 384.5 324.7 389.5 324.2C394.5 323.7 408.2 325.8 414.5 326.0C420.8 326.2 422.9 326.2 427.5 325.5C432.1 324.8 437.2 323.5 442.0 321.5C446.8 319.5 452.7 316.1 456.5 313.8C460.3 311.5 461.6 310.8 465.0 307.5C468.4 304.2 474.0 298.1 477.2 294.0C480.3 289.9 481.7 287.7 483.9 283.0C486.1 278.3 488.8 271.3 490.2 266.0C491.6 260.7 492.1 254.4 492.5 251.0C492.9 247.6 492.9 248.8 492.5 245.5C492.1 242.2 491.6 235.8 490.3 231.0C489.0 226.2 486.6 220.6 484.9 217.0C483.2 213.4 482.2 212.1 480.3 209.5C478.4 206.9 476.2 204.1 473.5 201.5C470.8 198.9 467.2 195.8 464.0 193.7C460.8 191.7 460.0 191.1 454.5 189.2C449.0 187.3 435.1 188.4 431.1 182.4C427.0 176.4 430.7 159.1 430.2 153.0C429.7 146.9 428.7 147.8 427.9 146.0C427.2 144.2 426.9 143.7 425.7 142.5C424.5 141.3 423.9 140.3 420.5 138.6C417.1 136.9 409.7 133.8 405.5 132.2C401.3 130.7 401.8 130.5 395.5 129.3C389.2 128.1 376.2 126.0 367.5 125.0C358.8 124.0 356.4 123.7 343.0 123.0C329.6 122.3 313.1 121.2 287.0 121.0C260.9 120.8 205.1 121.7 186.5 122.0C167.9 122.3 185.6 122.7 175.5 123.0C165.4 123.3 137.2 123.5 126.0 124.0C114.8 124.5 112.7 125.4 108.0 126.3C103.3 127.2 101.3 128.0 98.0 129.2C94.7 130.5 90.7 132.3 88.0 133.8C85.3 135.3 83.8 136.5 82.0 138.0C80.2 139.5 78.7 141.0 77.0 143.0C75.3 145.0 73.7 146.9 72.1 150.0ZM57.4 369.1C59.2 368.6 65.2 368.4 70.0 368.5C74.8 368.6 71.3 367.8 86.5 369.5C101.7 371.2 143.2 376.7 161.0 378.5C178.8 380.3 167.8 380.3 193.5 380.5C219.2 380.7 280.2 378.8 315.0 379.5C349.8 380.2 379.1 383.7 402.5 384.5C425.9 385.3 446.5 384.3 455.5 384.5C464.5 384.7 458.7 383.6 456.6 385.5C454.5 387.4 447.8 393.1 443.0 396.2C438.2 399.3 434.1 401.5 428.0 404.3C421.9 407.1 413.0 410.7 406.5 412.9C400.0 415.2 395.2 416.3 389.0 417.8C382.8 419.3 375.8 420.8 369.0 422.0C362.2 423.2 356.7 424.2 348.5 425.0C340.3 425.8 330.7 426.7 320.0 427.0C309.3 427.3 296.1 427.3 284.5 427.0C272.9 426.7 262.1 426.0 250.5 425.0C238.9 424.0 226.0 422.5 215.0 421.0C204.0 419.5 195.2 418.0 184.5 416.0C173.8 414.0 161.2 411.3 151.0 408.8C140.8 406.3 130.9 403.4 123.0 400.9C115.1 398.4 112.2 397.7 103.5 394.0C94.8 390.3 78.4 382.3 71.0 378.5C63.6 374.7 61.3 372.8 59.0 371.2C56.7 369.6 55.6 369.5 57.4 369.1ZM443.0 225.3C446.7 227.4 449.4 230.6 451.2 232.5C453.0 234.4 453.0 234.7 453.9 236.5C454.8 238.3 456.2 240.3 456.7 243.5C457.2 246.7 457.1 252.7 457.0 255.5C456.9 258.3 456.6 258.3 455.8 260.5C455.0 262.7 453.5 266.1 452.2 268.5C450.9 270.9 449.3 273.1 447.8 275.0C446.3 276.9 445.6 278.0 443.0 280.0C440.4 282.0 436.2 285.2 432.5 287.0C428.8 288.8 423.8 290.2 420.5 291.0C417.2 291.8 416.0 292.0 413.0 292.0C410.0 292.0 404.4 291.5 402.5 291.0C400.6 290.5 398.5 300.8 401.8 289.0C405.1 277.2 418.5 231.7 422.2 220.0C425.9 208.3 422.9 219.0 424.0 218.9C425.1 218.9 425.8 218.6 429.0 219.7C432.2 220.8 439.3 223.2 443.0 225.3ZM103.3 166.5C104.6 164.3 105.2 164.4 107.5 163.6C109.8 162.8 111.8 162.2 117.0 161.5C122.2 160.8 124.3 160.0 138.5 159.5C152.7 159.0 189.1 158.8 202.0 158.5C214.9 158.2 196.9 157.5 216.0 157.5C235.1 157.5 292.9 157.8 316.5 158.5C340.1 159.2 345.0 160.3 357.5 161.5C370.0 162.7 385.3 164.8 391.5 165.8C397.7 166.8 394.3 165.0 394.9 167.5C395.5 170.0 396.5 171.5 395.0 181.0C393.5 190.5 389.3 210.7 385.9 224.5C382.6 238.3 378.7 252.2 374.9 264.0C371.1 275.8 366.9 286.6 363.0 295.0C359.1 303.4 354.3 310.3 351.6 314.5C348.9 318.7 349.3 317.7 347.0 320.0C344.7 322.3 341.1 325.8 338.0 328.2C334.9 330.6 331.6 332.7 328.5 334.5C325.4 336.3 323.3 337.5 319.5 339.0C315.7 340.5 310.7 342.5 305.5 343.8C300.3 345.1 294.4 346.4 288.5 347.0C282.6 347.6 276.2 347.7 270.0 347.5C263.8 347.3 257.4 346.8 251.5 346.0C245.6 345.2 240.4 344.2 234.5 342.8C228.6 341.4 223.2 340.3 216.0 337.8C208.8 335.3 198.2 331.2 191.0 328.0C183.8 324.8 178.2 321.7 172.5 318.4C166.8 315.1 161.1 311.4 156.5 308.2C151.9 305.0 149.2 302.8 145.0 299.0C140.8 295.2 135.4 290.0 131.3 285.2C127.2 280.4 123.6 275.4 120.3 270.0C116.9 264.6 113.8 258.6 111.2 253.0C108.6 247.4 106.3 241.5 104.6 236.5C102.8 231.5 101.9 228.5 100.7 223.0C99.5 217.5 98.0 209.2 97.5 203.5C97.0 197.8 97.2 193.4 97.5 189.0C97.8 184.6 98.6 180.8 99.6 177.0C100.6 173.2 102.0 168.7 103.3 166.5ZM535.8 107.0C535.6 106.3 535.0 105.2 534.0 104.6C533.0 104.0 534.3 102.9 530.0 103.5C525.7 104.1 517.1 105.7 508.0 108.3C498.9 110.9 482.0 116.6 475.5 119.0C469.0 121.4 470.3 121.6 469.0 122.7C467.7 123.8 467.8 124.8 467.9 125.5C468.0 126.2 468.5 126.5 469.5 126.8C470.5 127.1 464.7 129.4 474.0 127.5C483.3 125.6 515.6 118.0 525.5 115.3C535.4 112.6 531.8 112.5 533.5 111.5C535.2 110.5 535.1 109.8 535.5 109.0C535.9 108.2 536.1 107.7 535.8 107.0ZM484.0 17.6C483.6 16.9 483.2 17.0 482.5 17.0C481.8 17.0 480.8 17.1 479.5 17.8C478.2 18.5 476.6 19.0 474.5 21.0C472.4 23.0 469.9 25.9 466.8 30.0C463.7 34.1 461.8 36.4 455.8 45.5C449.8 54.6 435.5 76.2 430.6 84.5C425.7 92.8 426.9 93.2 426.5 95.5C426.1 97.8 427.3 97.8 428.0 98.1C428.7 98.4 428.9 98.9 430.5 97.5C432.1 96.1 429.1 100.8 437.6 89.5C446.0 78.2 473.3 40.9 481.2 29.5C489.1 18.1 484.6 23.0 485.1 21.0C485.6 19.0 484.4 18.3 484.0 17.6ZM361.5 10.2C360.6 10.5 359.2 11.6 358.8 13.0C358.5 14.4 356.5 8.3 359.4 18.5C362.3 28.7 372.6 63.5 376.0 74.0C379.4 84.5 378.6 79.7 379.8 81.5C381.0 83.3 382.1 84.1 383.0 84.8C383.9 85.4 384.9 85.5 385.5 85.4C386.1 85.3 386.3 85.9 386.5 84.0C386.7 82.1 387.9 81.2 386.5 74.0C385.1 66.8 381.2 50.4 378.3 41.0C375.4 31.6 371.2 22.5 368.9 17.5C366.6 12.5 365.7 12.4 364.5 11.2C363.3 10.0 362.4 9.9 361.5 10.2Z";
+const cupLogo = cls => `<svg class="${cls}" viewBox="0 0 546 472" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${CUP_D}"/></svg>`;
+const L = 'fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"';
+const LF = 'stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"';
+function sideArt(a) {   // tiny latte art on the side-view mug's coffee surface
+  if (a === "tulip") return '<g fill="#fff" opacity=".95"><path d="M46 45c-6-3-7-6-3-6.5 1.8 0 3 1 3 2 0-1 1.2-2 3-2 4 .5 3 3.5-3 6.5z"/><path d="M40 37.5q6-4 12 0q-6-2-12 0z"/></g>';
+  if (a === "rosetta") return '<g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M37 40h18"/><path d="M41 37.5q2 2.5 0 5M45 36.8q2.4 3.2 0 6.4M49 37.5q2 2.5 0 5"/></g>';
+  return '<path d="M46 44.5c-8-4.5-9-8-4.5-8.5 2.5 0 4 1.5 4.5 3 .5-1.5 2-3 4.5-3 4.5.5 3.5 4-4.5 8.5z" fill="#fff" opacity=".95"/>';
+}
+function icon(e) {
+  const c = e.color || "#8A6A4F";
+  switch (e.icon) {
+    case "mug": return `<svg viewBox="0 0 100 100"><path d="M61 22l2-9M70 26l6-7M76 34l8-2" ${L} stroke-width="3.5"/><path d="M20 40v20a22 22 0 0 0 22 22h8a22 22 0 0 0 22-22V40" ${L}/><path d="M72 46h4a10 10 0 0 1 0 20h-5" ${L}/><ellipse cx="46" cy="40" rx="26" ry="7" fill="${c}" ${LF}/>${sideArt(e.art)}<path d="M12 89q38 8 76 0" ${L}/></svg>`;
+    case "togo": return `<svg viewBox="0 0 100 100"><path d="M30 34h40l-6 54H36z" fill="#fff" ${LF}/><path d="M31.8 50h36.4l-2 18H33.8z" fill="#8A6A4F" ${LF} stroke-width="3"/><path d="M45 56c-2 3 2 4 0 7M52 56c-2 3 2 4 0 7" fill="none" stroke="#FFFEFC" stroke-width="2.2" stroke-linecap="round"/><rect x="25" y="25" width="50" height="9" rx="3" fill="currentColor"/><path d="M33 25q2-7 17-7t17 7" fill="currentColor"/></svg>`;
+    case "iced": return `<svg viewBox="0 0 100 100"><path d="M31.6 44h36.8l-3.6 41H35z" fill="${c}" opacity=".75"/><rect x="37" y="52" width="11" height="11" rx="2.5" fill="#fff" fill-opacity=".55" ${LF} stroke-width="2.5" transform="rotate(-10 42 57)"/><rect x="51" y="62" width="11" height="11" rx="2.5" fill="#fff" fill-opacity=".55" ${LF} stroke-width="2.5" transform="rotate(8 56 68)"/><path d="M28 32h44l-5 56H33z" ${L}/><path d="M24 32h52" ${L}/><path d="M55 32l5-20h9" ${L}/></svg>`;
+    case "frappe": return `<svg viewBox="0 0 100 100"><path d="M33 52h34l-3.5 33H36.5z" fill="${c}" opacity=".85"/><path d="M30 48h40l-5 40H35z" ${L}/><path d="M36 48c0-9 6-13 14-13s14 4 14 13z" fill="#fff" ${LF} stroke-width="3.5"/><path d="M42 40q4-3 8 0q4-3 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M25 48c0-26 50-26 50 0z" ${L} stroke-width="3.5"/><path d="M56 28l6-20h9" ${L}/></svg>`;
+    case "muffin": { const ch = e.chunks ? '<g fill="currentColor" opacity=".7"><rect x="34" y="34" width="6" height="5" rx="1" transform="rotate(15 37 36)"/><rect x="50" y="29" width="6" height="5" rx="1"/><rect x="61" y="40" width="6" height="5" rx="1" transform="rotate(-20 64 42)"/><rect x="42" y="45" width="6" height="5" rx="1" transform="rotate(30 45 47)"/><rect x="26" y="47" width="5" height="4" rx="1"/></g>' : '<path d="M33 38q5 3 9-1M52 32q4 4 9 1M58 46q5 1 8-3M36 49q4 0 7-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>';
+      return `<svg viewBox="0 0 100 100"><path d="M24 56h52l-6 30H30z" fill="#F3E3C8" ${LF}/><path d="M41 60l2 22M50 60v22M59 60l-2 22" ${L} stroke-width="3"/><path d="M17 56c-3-24 15-36 33-36s36 12 33 36z" fill="${c}" ${LF}/>${ch}</svg>`; }
+    case "carrier": return `<svg viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" rx="16" fill="${c}" ${LF}/><path d="M50 18v64M18 50h64" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35"/><g fill="#FFFEFC" ${LF} stroke-width="3.5"><circle cx="32" cy="32" r="11"/><circle cx="68" cy="32" r="11"/><circle cx="32" cy="68" r="11"/><circle cx="68" cy="68" r="11"/></g></svg>`;
+    case "saucer": return `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="64" rx="42" ry="14" fill="${c}" ${LF}/><ellipse cx="50" cy="62" rx="17" ry="5.5" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".55"/><path d="M14 69q36 14 72 0" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><path d="M38 80h24" ${L}/></svg>`;
+  }
+  return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="${c}" ${LF}/></svg>`;
+}
+function topMug(color, art) {   // the mug from above: big, clear latte art for the picker
+  let a;
+  if (art === "tulip") a = '<g fill="#fff"><path d="M50 76c-11-7-14-13-9-16 3.3-2 7.5-.4 9 3 1.5-3.4 5.7-5 9-3 5 3 2 9-9 16z"/><path d="M31 57c4-13 34-13 38 0-10 1.5-28 1.5-38 0z"/><path d="M35 44c4-11 26-11 30 0-8 1.2-22 1.2-30 0z"/><path d="M40 32c3-8 17-8 20 0-6 1-14 1-20 0z"/></g><path d="M50 27v48" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>';
+  else if (art === "rosetta") { a = '<g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round">'; for (let i = 0; i < 7; i++) { const y = 30 + i * 6.4, w = 7 + i * 2.6; a += `<path d="M${50 - w} ${y + 5}Q50 ${y - 4} ${50 + w} ${y + 5}"/>`; } a += '<path d="M50 24v56"/></g><path d="M50 30c-4-3-4.5-5.5-2.2-6 1.2-.2 2 .6 2.2 1.5.2-.9 1-1.7 2.2-1.5 2.3.5 1.8 3-2.2 6z" fill="#fff"/>'; }
+  else a = '<path d="M50 72C30 58 25 45 33 38c6-5 14-2 17 5 3-7 11-10 17-5 8 7 3 20-17 34z" fill="#fff"/>';
+  return `<svg viewBox="0 0 100 100"><rect x="86" y="42" width="12" height="16" rx="6" fill="#F4EDE0" stroke="currentColor" stroke-width="3"/><circle cx="48" cy="50" r="44" fill="#F4EDE0" stroke="currentColor" stroke-width="3.5"/><circle cx="48" cy="50" r="35" fill="${color}"/><g transform="translate(-2 0)">${a}</g></svg>`;
+}
+const mini = e => `<span class="mini">${e.icon === "mug" && e.flavor ? topMug(e.color, e.art) : icon(e)}</span>`;
+
+/* ---------- saved on the iPad ---------- */
+const KEY = "clicker-cafe-booth-v2", SKEY = KEY + "-settings";
+function blank() { return { v: 2, device: "D" + Math.random().toString(36).slice(2, 8), sales: [], returns: [], restocks: [], counts: [], days: [], sent: {}, bad: {}, lastSync: null, n: { sale: 1, ret: 1, day: 1, count: 1 } }; }
+let db = blank(), set = { shopPin: CONFIG.defaultShopPin, mgrPin: CONFIG.defaultManagerPin, syncUrl: CONFIG.sync.url }, canSave = true;
+try {
+  const r = localStorage.getItem(KEY); if (r) db = Object.assign(blank(), JSON.parse(r));
+  const s = localStorage.getItem(SKEY); if (s) set = Object.assign(set, JSON.parse(s));
+  if (CONFIG.resetPins) { set.shopPin = CONFIG.defaultShopPin; set.mgrPin = CONFIG.defaultManagerPin; localStorage.setItem(SKEY, JSON.stringify(set)); }
+  localStorage.setItem(KEY + "-test", "1"); localStorage.removeItem(KEY + "-test");
+} catch (e) { canSave = false; }
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { canSave = false; } }
+function saveSettings() { try { localStorage.setItem(SKEY, JSON.stringify(set)); } catch (e) { canSave = false; } }
+function save() { persist(); syncSoon(); }
+const nextNo = k => db.n[k]++;
+
+/* ---------- stock: always worked out from the records ---------- */
+function stockMap() {
+  const m = {}; STOCK.forEach(e => m[e.sku] = { added: 0, sold: 0, back: 0, broken: 0, fix: 0, on: 0 });
+  db.restocks.forEach(r => { if (m[r.sku]) m[r.sku].added += r.qty; });
+  db.sales.forEach(s => s.lines.forEach(l => { if (m[l.sku]) m[l.sku].sold += l.qty; }));
+  db.returns.forEach(r => { const x = m[r.sku]; if (!x) return; if (r.restocked) x.back += r.qty; else x.broken += r.qty; });
+  db.counts.forEach(c => c.rows.forEach(w => { if (m[w.sku]) m[w.sku].fix += w.diff; }));
+  Object.values(m).forEach(x => x.on = x.added - x.sold + x.back + x.fix);
+  return m;
+}
+const status = on => on <= 0 ? "out" : on <= CONFIG.lowAt ? "low" : "ok";
+
+/* ---------- the register day: open -> sell -> close ---------- */
+const dayOpen = () => db.days.find(d => !d.closedAt) || null;
+const staleDay = () => { const d = dayOpen(); return d && d.date !== localDate() ? d : null; };
+function daySummary(d) {
+  const S = db.sales.filter(x => x.day === d.id), R = db.returns.filter(x => x.day === d.id);
+  const taken = S.reduce((a, x) => a + x.total, 0), refunds = R.reduce((a, x) => a + x.mp, 0);
+  const items = {}, lines = {};
+  S.forEach(x => x.lines.forEach(l => { const it = items[l.sku] = items[l.sku] || { sku: l.sku, name: l.label, qty: 0, mp: 0 }; it.qty += l.qty; it.mp += l.qty * l.price;
+    const ln = ent(l.sku).line; lines[ln] = (lines[ln] || 0) + l.qty * l.price; }));
+  const list = Object.values(items).sort((a, b) => b.qty - a.qty || b.mp - a.mp);
+  return { sales: S.length, itemsSold: S.reduce((a, x) => a + x.lines.reduce((b, l) => b + l.qty, 0), 0), taken, returns: new Set(R.map(x => x.no)).size, refunds,
+    net: taken - refunds, expected: d.float + taken - refunds, best: list.length ? list[0].name : "", items: list, lines };
+}
+
+/* ---------- screens ---------- */
+let view = "lock", pin = "", cart = {}, mgr = false, dtab = "today", stab = "stock", toastT;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = "none", 2600); }
+function openModal(h, wide) { $("#modal").innerHTML = `<div class="card${wide ? " wide" : ""}">${h}</div>`; $("#modal").classList.add("show"); }
+function closeModal() { $("#modal").classList.remove("show"); $("#modal").innerHTML = ""; }
+let pending = null;
+function ask(q, yes, fn, sub) { pending = fn; openModal(`<h3>${esc(q)}</h3>${sub ? `<p class="hint">${esc(sub)}</p>` : ""}<div class="row"><button class="btn" data-act="close">Go back</button><button class="btn go" data-act="yes">${esc(yes)}</button></div>`); }
+function go(v) { view = v; closeModal(); render(); }
+function render() {
+  ({ lock: showLock, closed: showClosed, sale: showSale, dash: showDash, setup: showSetup }[view] || showLock)();
+  drawChip();
+}
+
+/* ---- sign in ---- */
+function showLock() {
+  pin = ""; mgr = false;
+  const d = dayOpen();
+  $("#app").innerHTML = `<div class="lock">${cupLogo("cup")}<h1>${esc(CONFIG.shopName)}</h1>
+  <span class="pill ${d ? "open" : ""}">${d ? "Register open" : "Register closed"}</span>
+  <div class="ask">Type the shop PIN</div><div class="dots" id="dots"></div><div class="msg" id="pinmsg"></div>
+  <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="key" data-d="${n}">${n}</button>`).join("")}<button data-act="pclr" aria-label="Clear">C</button><button data-act="key" data-d="0">0</button><button data-act="pbk" aria-label="Back">&#9003;</button></div>
+  ${canSave ? "" : '<div class="note">This browser is not saving. Ask the SVP of Printing before selling.</div>'}
+  <div class="corner"><button data-act="help">How to use</button></div></div>`;
+  dots();
+}
+function dots() { const el = $("#dots"); if (el) el.innerHTML = [0, 1, 2, 3].map(i => `<i class="${i < pin.length ? "on" : ""}"></i>`).join(""); }
+function tryPin() {
+  if (pin === set.mgrPin) { mgr = true; stab = "stock"; go("setup"); return; }
+  if (pin === set.shopPin) { go(dayOpen() ? "sale" : "closed"); return; }
+  $("#pinmsg").textContent = "Oops, that PIN didn't work. Try again!";
+  const d = $("#dots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake");
+  pin = ""; setTimeout(dots, 350);
+}
+
+/* ---- header (girls) ---- */
+function girlsHeader(sub) {
+  const d = dayOpen();
+  return `<header>${cupLogo("cup")}<h2>${esc(CONFIG.shopName)}</h2><span class="sub">${esc(sub || "")}</span><span id="syncchip"></span>
+  ${d ? '<button class="hb" data-act="return">Return</button>' : ""}
+  <button class="hb" data-act="dash">Dashboard</button>
+  ${d ? '<button class="hb" data-act="close-start">Close register</button>' : ""}
+  <button class="hb" data-act="help">Help</button><button class="hb" data-act="lock">Lock</button></header>`;
+}
+
+/* ---- closed: one big button ---- */
+function showClosed() {
+  if (dayOpen()) { view = "sale"; showSale(); return; }
+  const last = db.days.filter(x => x.closedAt).slice(-1)[0];
+  $("#app").innerHTML = `<div class="screen">${girlsHeader("Register closed")}<main class="home">${cupLogo("cup")}
+  <button class="hero" data-act="open-start">Open register<small>Count the MP in the drawer to start the day</small></button>
+  <p class="hint">${last ? "Last closed " + esc(fmtDate(last.date)) + " at " + fmtTime(last.closedAt) + "." : "Ready for the first day!"}</p></main></div>`;
+}
+function openDay() {
+  numModal("Open register", "Count the MP sticks in the drawer. Type how many. (Empty drawer? Type 0.)", null, v => {
+    const now = new Date();
+    db.days.push({ id: uid("D"), no: nextNo("day"), date: localDate(now), device: db.device, openedAt: now.toISOString(), float: v });
+    save(); cart = {}; go("sale"); toast("The register is open. Let's sell!");
+  });
+}
+
+/* ---- sale ---- */
+function showSale() {
+  const d = dayOpen(); if (!d) { view = "closed"; showClosed(); return; }
+  const st = staleDay();
+  $("#app").innerHTML = `<div class="screen">${girlsHeader("Open since " + fmtTime(d.openedAt) + (st ? " on " + fmtDate(st.date) : ""))}
+  ${st ? `<div class="banner bad"><span>This register was opened on ${esc(fmtDate(st.date))} and never closed. Close it first, then open it for today.</span><button class="btn wh" data-act="close-start">Close it now</button></div>` : ""}
+  <div class="reg"><section class="grid" id="grid"></section><aside class="cart"><h3>Order</h3><div class="lines" id="lines"></div><div class="foot" id="foot"></div></aside></div></div>`;
+  drawSale();
+}
+const total = () => Object.entries(cart).reduce((a, [k, q]) => a + q * ent(k).price, 0);
+const cartCount = () => Object.values(cart).reduce((a, q) => a + q, 0);
+function drawSale() {
+  const m = stockMap();
+  $("#grid").innerHTML = CONFIG.tiles.map(t => {
+    const ents = STOCK.filter(e => e.tile === t.id), on = ents.reduce((a, e) => a + Math.max(0, m[e.sku].on), 0);
+    const s = status(on), q = ents.reduce((a, e) => a + (cart[e.sku] || 0), 0);
+    const pic = t.flavors ? icon({ icon: "mug", color: t.color, art: t.art }) : icon(ents[0]);
+    return `<button class="tile ${t.line} ${s === "out" ? "out" : ""}" data-act="tile" data-id="${t.id}"><span class="line">${esc(CONFIG.lines[t.line]).toUpperCase()}</span>${q ? `<span class="qty">${q}</span>` : ""}
+    <span class="pic">${pic}</span><b>${esc(t.name)}</b><span class="price">${mp(t.price)}</span>
+    ${s === "out" ? '<span class="tag out">Sold out</span>' : s === "low" ? `<span class="tag low">Only ${on} left</span>` : `<span class="left">${on} left</span>`}</button>`;
+  }).join("");
+  const e = Object.entries(cart);
+  $("#lines").innerHTML = e.length ? e.map(([k, q]) => { const x = ent(k);
+    return `<div class="cl">${mini(x)}<div class="n">${esc(x.name)}</div><div class="t">${mp(q * x.price)}</div>
+    <div class="step"><button data-act="dec" data-k="${esc(k)}" aria-label="One less">&minus;</button><span>${q}</span><button data-act="inc" data-k="${esc(k)}" aria-label="One more">+</button></div></div>`; }).join("")
+    : '<div class="empty">Tap a treat to start an order!</div>';
+  const blocked = !!staleDay();
+  $("#foot").innerHTML = `<div class="total"><span>Total</span><b>${mp(total())}</b></div><button class="big" data-act="charge" ${e.length && !blocked ? "" : "disabled"}>Charge</button>${e.length ? '<button class="linkb" data-act="clear">Clear order</button>' : ""}`;
+}
+function addSku(sku) {
+  const m = stockMap(), have = m[sku].on - (cart[sku] || 0);
+  const add = () => { cart[sku] = Math.min(99, (cart[sku] || 0) + 1); closeModal(); drawSale(); };
+  if (have <= 0) ask("The register says " + ent(sku).name + " is sold out.", "Yes, sell it", add, "Is there really one on the table? If so, go ahead.");
+  else add();
+}
+function mugPicker() {
+  const t = CONFIG.tiles.find(x => x.id === "MUG"), m = stockMap();
+  openModal(`<h3>Which mug?</h3><p class="hint">Tap the one the customer is holding.</p><div class="mugs"><span></span>${t.arts.map(a => `<span class="hd">${esc(a.name)}</span>`).join("")}
+  ${t.flavors.map(f => `<span class="fl">${esc(f.name)}</span>` + t.arts.map(a => { const sku = "HOT-002-" + f.code + "-" + a.code, on = m[sku].on - (cart[sku] || 0);
+    return `<button class="mugb" data-act="mug" data-sku="${sku}">${topMug(f.color, a.name.toLowerCase())}<small class="${on <= 0 ? "out" : ""}">${on <= 0 ? "Sold out" : on + " left"}</small></button>`; }).join("")).join("")}</div>
+  <div class="row"><button class="btn" data-act="close">Cancel</button></div>`, true);
+}
+
+/* ---- payment ---- */
+let tender = "";
+function payScreen() {
+  const t = total(), g = parseInt(tender || "0", 10), typed = tender !== "", ok = typed && g >= t, ch = g - t;
+  const up = Math.ceil((t + 1) / 10) * 10, quick = [up, up + 10, Math.max(50, up + 20)].filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
+  const box = ok ? (ch ? `<span>Give back</span><div class="money">${mp(ch)}</div><div class="sticks">${ch <= 24 ? '<i class="stick"></i>'.repeat(ch) : ""}</div>` : "<span>Exact! No change.</span>")
+    : typed ? `<span class="err">That's ${mp(t - g)} short</span>` : "<span>How many MP did the customer hand you?</span>";
+  openModal(`<h3>Payment</h3><div class="pay"><div><div class="kv"><span>Total</span><b class="em">${mp(t)}</b><span>Customer gave</span><b class="em">${typed ? mp(g) : "&mdash;"}</b></div>
+  <div class="change ${ok ? "on" : ""}">${box}</div></div>
+  <div><div class="quick"><button class="btn pink" data-act="exact">Exact</button>${quick.map(n => `<button class="btn" data-act="setpay" data-n="${n}">${n}</button>`).join("")}</div>
+  <div class="npad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="tkey" data-d="${n}">${n}</button>`).join("")}<button data-act="tclr">C</button><button data-act="tkey" data-d="0">0</button><button data-act="tbk">&#9003;</button></div></div></div>
+  <div class="row"><button class="btn" data-act="close">Back</button><button class="btn go" data-act="paid" ${ok ? "" : "disabled"}>Done</button></div>`, true);
+}
+function completeSale() {
+  const d = dayOpen(), t = total(), g = parseInt(tender, 10), now = new Date();
+  const lines = Object.entries(cart).map(([k, q]) => ({ sku: k, label: ent(k).name, qty: q, price: ent(k).price }));
+  db.sales.push({ id: uid("S"), no: nextNo("sale"), time: now.toISOString(), date: localDate(now), device: db.device, day: d.id, cashier: CONFIG.shopName, lines, total: t, paid: g, change: g - t });
+  save(); cart = {}; tender = ""; closeModal(); drawSale(); toast("Sale done! Thank you!");
+}
+
+/* ---- number pad ---- */
+let nm = null;
+function numModal(title, sub, start, cb, okLabel, cancel) { nm = { title, sub, v: start == null ? "" : String(start), cb, fresh: start != null, okLabel, cancel }; drawNum(); }
+function drawNum() {
+  openModal(`<h3>${esc(nm.title)}</h3><p>${esc(nm.sub || "")}</p><div class="money">${nm.v === "" ? "?" : esc(nm.v)}</div>
+  <div class="npad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="nkey" data-d="${n}">${n}</button>`).join("")}<button data-act="nclr">C</button><button data-act="nkey" data-d="0">0</button><button data-act="nbk">&#9003;</button></div>
+  <div class="row"><button class="btn" data-act="nclose">Cancel</button><button class="btn go" data-act="nok" ${nm.v === "" ? "disabled" : ""}>${esc(nm.okLabel || "OK")}</button></div>`);
+}
+
+/* ---- return ---- */
+let rt = null;
+const returnedFor = (saleId, sku) => db.returns.filter(r => r.saleId === saleId && r.sku === sku).reduce((a, r) => a + r.qty, 0);
+function startReturn() { if (staleDay()) { toast("Close the old day first."); return; } rt = { step: "find", sale: null, picks: {}, reason: null }; drawReturn(); }
+function retLines() {
+  return rt.sale ? rt.sale.lines.map(l => ({ sku: l.sku, unit: l.price, max: l.qty - returnedFor(rt.sale.id, l.sku), bought: l.qty }))
+                 : STOCK.map(e => ({ sku: e.sku, unit: e.price, max: 20, bought: null }));
+}
+const refund = () => retLines().reduce((a, l) => a + (rt.picks[l.sku] || 0) * l.unit, 0);
+function drawReturn() {
+  if (rt.step === "find") {
+    const d = dayOpen(), list = db.sales.filter(s => s.day === d.id).slice().reverse().slice(0, 12);
+    openModal(`<h3>Return</h3><p>Which sale is it from?</p><div style="text-align:left;margin-top:10px">${list.map(s => `<button class="listb" data-act="rsale" data-id="${s.id}"><b>Sale #${s.no} &middot; ${mp(s.total)}</b> &middot; ${fmtTime(s.time)}<small>${s.lines.map(l => l.qty + " " + esc(l.label)).join(", ")}</small></button>`).join("") || '<p class="hint">No sales yet today.</p>'}</div>
+    <div class="row"><button class="btn" data-act="close">Cancel</button><button class="btn wh" data-act="rnosale">Can't find the sale</button></div>`, true);
+  } else if (rt.step === "items") {
+    const any = Object.values(rt.picks).some(q => q > 0);
+    openModal(`<h3>${rt.sale ? "Sale #" + rt.sale.no + ": what is coming back?" : "What is coming back?"}</h3>
+    <div style="margin-top:8px">${retLines().map(l => { const q = rt.picks[l.sku] || 0, e = ent(l.sku);
+      return `<div class="rl">${mini(e)}<div><b>${esc(e.name)}</b><small>${mp(l.unit)} each${l.bought != null ? " &middot; bought " + l.bought : ""}</small></div>
+      ${l.max > 0 ? `<div class="step"><button data-act="rdec" data-k="${l.sku}" ${q ? "" : "disabled"}>&minus;</button><span>${q}</span><button data-act="rinc" data-k="${l.sku}" ${q >= l.max ? "disabled" : ""}>+</button></div>` : "<small>Already returned</small>"}</div>`; }).join("")}</div>
+    <p style="margin-top:12px">Refund: <b>${mp(refund())}</b></p>
+    <div class="row"><button class="btn" data-act="rback">Back</button><button class="btn go" data-act="rnext" ${any ? "" : "disabled"}>Next</button></div>`, true);
+  } else if (rt.step === "reason") {
+    openModal(`<h3>Why is it coming back?</h3><p>Refund: <b>${mp(refund())}</b></p>
+    <div class="choices">${CONFIG.returnReasons.map(r => `<button class="choice ${rt.reason === r.id ? "on" : ""} ${r.back ? "" : "no"}" data-act="rreason" data-id="${r.id}">${esc(r.label)}<small>${r.back ? "Goes back on the table" : "Put it in the broken box"}</small></button>`).join("")}</div>
+    <div class="row"><button class="btn" data-act="rback">Back</button><button class="btn go" data-act="rdone" ${rt.reason ? "" : "disabled"}>Give refund</button></div>`, true);
+  } else {
+    const n = rt.done.mp;
+    openModal(`<h3>Give back</h3><div class="money">${mp(n)}</div><div class="sticks">${n <= 24 ? '<i class="stick"></i>'.repeat(n) : ""}</div>
+    <p>${rt.done.back ? "Put the item back on the table." : "Put the item in the broken box. It does not go back on the table."}</p>
+    <div class="row"><button class="btn go" data-act="close">Done</button></div>`);
+  }
+}
+function finishReturn() {
+  const r = CONFIG.returnReasons.find(x => x.id === rt.reason), no = nextNo("ret"), now = new Date(), d = dayOpen(); let tot = 0;
+  retLines().forEach(l => { const q = rt.picks[l.sku] || 0; if (!q) return; tot += q * l.unit;
+    db.returns.push({ id: uid("R"), no, time: now.toISOString(), date: localDate(now), device: db.device, day: d.id, saleId: rt.sale ? rt.sale.id : null, saleNo: rt.sale ? rt.sale.no : null,
+      sku: l.sku, label: ent(l.sku).name, qty: q, price: l.unit, mp: q * l.unit, reason: r.id, reasonLabel: r.label, restocked: r.back }); });
+  save(); rt.done = { mp: tot, back: r.back }; rt.step = "done"; drawReturn(); if ($("#grid")) drawSale();
+}
+
+/* ---- dashboard ---- */
+function showDash() {
+  const d = dayOpen();
+  $("#app").innerHTML = `<div class="screen"><header>${cupLogo("cup")}<h2>Dashboard</h2><span class="sub">${d ? "Today so far" : "Register closed"}</span><span id="syncchip"></span>
+  <button class="hb hot" data-act="back">${d ? "Back to register" : "Back"}</button></header>
+  <nav class="tabs">${[["today", "Today"], ["stock", "What's left"], ["past", "Past days"]].map(([k, v]) => `<button class="${dtab === k ? "on" : ""}" data-act="dtab" data-k="${k}">${v}</button>`).join("")}</nav>
+  <main class="body">${dtab === "today" ? dashToday() : dtab === "stock" ? dashStock() : dashPast()}</main></div>`;
+}
+function salesBlock(s) {
+  const top = s.items[0], max = top ? top.qty : 1;
+  const lineTot = Object.keys(CONFIG.lines).map(k => [k, s.lines[k] || 0]), lmax = Math.max(1, ...lineTot.map(x => x[1]));
+  return `<div class="stats"><div class="stat"><b>${s.net}</b><span>MP earned</span></div><div class="stat"><b>${s.sales}</b><span>sales</span></div><div class="stat"><b>${s.itemsSold}</b><span>items sold</span></div><div class="stat"><b>${s.refunds}</b><span>MP refunded</span></div></div>
+  ${top ? `<div class="panel star"><span class="pic">${ent(top.sku).flavor ? topMug(ent(top.sku).color, ent(top.sku).art) : icon(ent(top.sku))}</span><div><span class="hint" style="font-weight:800">TOP SELLER</span><b>${esc(top.name)}</b><span>${top.qty} sold &middot; ${mp(top.mp)}</span></div></div>
+  <div class="panel"><h3>Best sellers</h3><div class="bars">${s.items.map(it => `<div class="br">${mini(ent(it.sku))}<span class="nm">${esc(it.name)}</span><span class="track"><span class="fill" style="display:block;width:${Math.round(it.qty / max * 100)}%"></span></span><span class="v">${it.qty} &middot; ${mp(it.mp)}</span></div>`).join("")}</div></div>
+  <div class="panel"><h3>By line</h3><div class="bars">${lineTot.map(([k, v]) => `<div class="br"><span></span><span class="nm">${esc(CONFIG.lines[k])}</span><span class="track"><span class="fill" style="display:block;width:${Math.round(v / lmax * 100)}%;background:var(--mocha)"></span></span><span class="v">${mp(v)}</span></div>`).join("")}</div></div>`
+  : '<div class="panel"><p style="font-size:20px">No sales yet. Go sell something!</p></div>'}`;
+}
+function dashToday() { const d = dayOpen(); return d ? salesBlock(daySummary(d)) : '<div class="panel"><p style="font-size:20px">The register is closed. Open it to start selling, or look at Past days.</p></div>'; }
+function dashStock() {
+  const m = stockMap(), tot = STOCK.reduce((a, e) => a + Math.max(0, m[e.sku].on), 0);
+  return `<div class="panel"><h3>${tot} pieces on the table</h3><p class="hint">Pink means running low. Red means sold out.</p></div>
+  <div class="stock">${STOCK.map(e => { const on = m[e.sku].on, s = status(on); return `<div class="sk ${s === "ok" ? "" : s}">${mini(e)}<b>${esc(e.name)}</b><span class="on">${Math.max(0, on)}</span></div>`; }).join("")}</div>`;
+}
+function dashPast() {
+  const L = db.days.filter(x => x.closedAt).slice().reverse();
+  return `<div class="panel"><h3>End-of-day reports</h3>${L.map(x => `<button class="dayb" data-act="dayview" data-id="${x.id}"><b>${esc(fmtDate(x.date))}</b> &nbsp;${drawerChip(x.diff)}<small>${x.summary.sales} sales &middot; ${mp(x.summary.net)} earned${x.summary.best ? " &middot; top seller: " + esc(x.summary.best) : ""}</small></button>`).join("") || '<p class="hint">Reports show up here after you close the register.</p>'}</div>`;
+}
+const drawerChip = n => n === 0 ? '<span class="chip ok">Drawer matched!</span>' : n > 0 ? `<span class="chip low">${mp(n)} over</span>` : `<span class="chip bad">${mp(-n)} short</span>`;
+
+/* ---- end-of-day report ---- */
+function reportHTML(d) {
+  const s = d.summary, kv = (k, v, em) => `<span class="${em ? "em" : ""}">${k}</span><b class="${em ? "em" : ""}">${v}</b>`;
+  const cnt = db.counts.find(c => c.id === d.countId), miss = cnt ? cnt.rows.filter(r => r.diff !== 0) : [];
+  const m = stockMap(), lowOut = STOCK.filter(e => status(m[e.sku].on) !== "ok");
+  return `<div class="rep"><p class="hint">${esc(fmtDate(d.date))} &middot; opened ${fmtTime(d.openedAt)} &middot; closed ${fmtTime(d.closedAt)}</p>
+  <h4>Sales</h4><div class="kv">${kv("Sales", s.sales)}${kv("Items sold", s.itemsSold)}${kv("MP taken in", s.taken)}${kv("Refunds", s.refunds ? "&minus;" + s.refunds : 0)}${kv("MP earned", mp(s.net), 1)}</div>
+  <h4>Drawer</h4><div class="kv">${kv("Started with", mp(d.float))}${kv("+ MP from sales", s.taken)}${kv("&minus; MP refunded", s.refunds)}${kv("Should be in the drawer", mp(d.expected), 1)}${kv("We counted", mp(d.counted))}${kv("Result", drawerChip(d.diff))}${d.diff ? kv("Why", esc(d.reasonLabel || "")) : ""}</div>
+  ${s.items.length ? `<h4>Best sellers</h4><div class="kv">${s.items.slice(0, 6).map(it => kv(esc(it.name), it.qty + " sold &middot; " + mp(it.mp))).join("")}</div>` : ""}
+  <h4>Shelf count</h4>${cnt ? (miss.length ? `<div class="kv">${miss.map(r => kv(esc(r.label), (r.diff < 0 ? -r.diff + " missing" : r.diff + " extra") + " &middot; " + esc(r.reasonLabel || ""))).join("")}</div>` : "<p>Everything matched. Great counting!</p>") : "<p>No shelf count.</p>"}
+  ${lowOut.length ? `<h4>Running low or sold out</h4><div class="kv">${lowOut.map(e => kv(esc(e.name), Math.max(0, m[e.sku].on) + " left")).join("")}</div>` : ""}</div>`;
+}
+function viewDay(id) { const d = db.days.find(x => x.id === id); if (d) openModal(`<h3>End-of-day report</h3>${reportHTML(d)}<div class="row noprint"><button class="btn go" data-act="close">Done</button></div>`, true); }
+
+/* ---- close register: drawer count, then shelf count, then report ---- */
+let cl = null;
+function closeStart() {
+  if (cartCount()) { toast("Finish or clear the order first."); return; }
+  ask("Close the register?", "Start closing", () => { cl = { step: "drawer", counted: null, reason: null, shelf: {} }; drawerCount(); }, "First you count the MP in the drawer, then the treats on the table.");
+}
+function drawerCount() { numModal("Step 1: Count the drawer", "Count every MP stick in the drawer. Type the number.", null, v => { cl.counted = v; cl.reason = null; cl.step = "drawer2"; drawClose(); }, "Next", cl.counted != null ? drawClose : null); }
+function drawClose() {
+  const d = dayOpen(), s = daySummary(d);
+  if (cl.step === "drawer2") {
+    const diff = cl.counted - s.expected, opts = diff < 0 ? CONFIG.drawerReasons.short : diff > 0 ? CONFIG.drawerReasons.over : [];
+    openModal(`<h3>Drawer count</h3><div class="rep"><div class="kv"><span>Should be in the drawer</span><b>${mp(s.expected)}</b><span>You counted</span><b>${mp(cl.counted)}</b><span class="em">Result</span><b class="em">${drawerChip(diff)}</b></div></div>
+    ${opts.length ? `<p style="margin-top:14px"><b>Why might it be off?</b> (You can also count again.)</p><div class="choices">${opts.map(o => `<button class="choice ${cl.reason === o.id ? "on" : ""}" data-act="dreason" data-id="${o.id}">${esc(o.label)}</button>`).join("")}</div>` : '<p style="margin-top:14px;font-size:21px"><b>Perfect count!</b></p>'}
+    <div class="row"><button class="btn" data-act="drecount">Count again</button><button class="btn go" data-act="dnext" ${diff === 0 || cl.reason ? "" : "disabled"}>Next: count the table</button></div>`, true);
+  } else if (cl.step === "shelf") {
+    const m = stockMap(), done = STOCK.filter(e => cl.shelf[e.sku]), left = STOCK.length - done.length;
+    const needWhy = STOCK.filter(e => { const x = cl.shelf[e.sku]; return x && x.c !== m[e.sku].on && !x.reason; }).length;
+    openModal(`<h3>Step 2: Count the table</h3><p class="hint">Count each treat on the table. Tap <b>Matches</b> if it's the same number, or <b>Different</b> to type what you really have.</p>
+    <div class="row" style="margin-top:8px"><button class="btn pink" data-act="sall" ${left ? "" : "disabled"}>Everything else matches (${left})</button></div>
+    <div style="margin-top:8px">${STOCK.map(e => { const exp = m[e.sku].on, x = cl.shelf[e.sku];
+      let right, why = "";
+      if (!x) right = `<button class="sb ok" data-act="smatch" data-sku="${e.sku}">&#10003; Matches</button><button class="sb" data-act="sdiff" data-sku="${e.sku}">Different</button>`;
+      else if (x.c === exp) right = `<span class="chip ok">&#10003; Matches</span><button class="sb" data-act="sundo" data-sku="${e.sku}">Change</button>`;
+      else { const diff = x.c - exp, opts = diff < 0 ? CONFIG.shelfReasons.short : CONFIG.shelfReasons.extra;
+        right = `<span class="chip ${diff < 0 ? "bad" : "low"}">${diff < 0 ? -diff + " missing" : diff + " extra"}</span><button class="sb" data-act="sdiff" data-sku="${e.sku}">${x.c}</button>`;
+        why = `<div class="why"><b style="font-size:15px">Why?</b>${opts.map(o => `<button class="sb ${x.reason === o.id ? "on" : ""}" data-act="sreason" data-sku="${e.sku}" data-id="${o.id}">${esc(o.label)}</button>`).join("")}</div>`; }
+      return `<div class="sc">${mini(e)}<div><b>${esc(e.name)}</b><small>Register says ${exp}</small></div><div class="acts">${right}</div>${why}</div>`; }).join("")}</div>
+    ${needWhy ? `<p class="err">Pick a reason for ${needWhy} item${needWhy === 1 ? "" : "s"}.</p>` : ""}
+    <div class="row"><button class="btn" data-act="sback">Back</button><button class="btn go" data-act="sfinish" ${!left && !needWhy ? "" : "disabled"}>Close the register</button></div>`, true);
+  }
+}
+function commitClose() {
+  const d = dayOpen(), s = daySummary(d), m = stockMap(), now = new Date();
+  const rows = STOCK.map(e => { const x = cl.shelf[e.sku], exp = m[e.sku].on, diff = x.c - exp, o = [...CONFIG.shelfReasons.short, ...CONFIG.shelfReasons.extra].find(r => r.id === x.reason);
+    return { sku: e.sku, label: e.name, expected: exp, counted: x.c, diff, reason: diff ? x.reason : null, reasonLabel: diff && o ? o.label : "" }; });
+  const count = { id: uid("C"), no: nextNo("count"), time: now.toISOString(), date: d.date, device: db.device, day: d.id, source: "close", by: CONFIG.shopName, rows };
+  db.counts.push(count);
+  const diff = cl.counted - s.expected, dr = [...CONFIG.drawerReasons.short, ...CONFIG.drawerReasons.over].find(r => r.id === cl.reason);
+  Object.assign(d, { closedAt: now.toISOString(), counted: cl.counted, expected: s.expected, diff, reason: diff ? cl.reason : null, reasonLabel: diff && dr ? dr.label : "", countId: count.id, summary: s,
+    shelfMissing: rows.filter(r => r.diff < 0).reduce((a, r) => a - r.diff, 0), shelfExtra: rows.filter(r => r.diff > 0).reduce((a, r) => a + r.diff, 0) });
+  cl = null; save();
+  openModal(`<h3 class="disp">Register closed!</h3>${reportHTML(d)}<div class="row noprint"><button class="btn go" data-act="closed-done">Done</button></div>`, true);
+}
+
+/* ---- help: the Cashier Guide (printable) ---- */
+const GUIDE = [
+  ["Sign in", "Type the shop PIN on the number pad."],
+  ["Open the register", "At the start of the day, tap <b>Open register</b>. Count the MP sticks in the drawer and type the number. Empty drawer? Type 0."],
+  ["Ring up a sale", "Tap each treat the customer wants. For a <b>Latte Mug</b>, tap the exact mug they are holding. Fix mistakes with <b>+</b> and <b>&minus;</b>. Then tap <b>Charge</b>."],
+  ["Take the MP", "Type how many MP the customer hands you, or tap <b>Exact</b>. The screen shows the change. Give it back, then tap <b>Done</b>."],
+  ["Sold out?", "If a tile says Sold out but you still have one on the table, tap it and choose <b>Yes, sell it</b>."],
+  ["Returns", "Tap <b>Return</b>. Pick the sale, pick what's coming back and why, then give back the MP shown. Broken treats go in the broken box."],
+  ["Dashboard", "Tap <b>Dashboard</b> any time to see how many MP you've earned, your top seller, and what's left."],
+  ["Close the register", "At the end of the day, tap <b>Close register</b>. 1) Count the MP in the drawer before you look at anything else. 2) Count the treats on the table. Then read your end-of-day report!"],
+  ["Stepping away?", "Tap <b>Lock</b>. Type the shop PIN to come back."],
+  ["Stuck?", "Nothing you tap can lose a sale. Lock it and ask a grown-up, or text the SVP of Printing."]
+];
+function helpModal() {
+  openModal(`<h3 class="disp">How to run the register</h3><p class="hint">${esc(CONFIG.shopName)} &middot; keep this at the booth</p>
+  <div class="guide">${GUIDE.map(([h, t], i) => `<div class="gs"><i>${i + 1}</i><div><b>${h}</b><p>${t}</p></div></div>`).join("")}</div>
+  <div class="row noprint"><button class="btn" data-act="print">Print</button><button class="btn go" data-act="close">Done</button></div>`, true);
+}
+
+/* ============================================================
+   SETUP (manager PIN only): stock, register days, settings, backup
+   ============================================================ */
+function showSetup() {
+  if (!mgr) { go("lock"); return; }
+  const tabs = [["stock", "Stock"], ["days", "Register & reports"], ["settings", "PINs & Sheet"], ["backup", "Backup"]];
+  const sc = $(".body") ? $(".body").scrollTop : 0;
+  $("#app").innerHTML = `<div class="screen"><header>${cupLogo("cup")}<h2>Setup</h2><span class="sub">SVP of Printing</span><span id="syncchip"></span>
+  <button class="hb" data-act="backup">Download backup</button><button class="hb" data-act="lock">Lock</button></header>
+  <nav class="tabs">${tabs.map(([k, v]) => `<button class="${stab === k ? "on" : ""}" data-act="stab" data-k="${k}">${v}</button>`).join("")}</nav>
+  <main class="body">${setupWarnings()}${{ stock: sStock, days: sDays, settings: sSettings, backup: sBackup }[stab]()}</main></div>`;
+  $(".body").scrollTop = sc; drawChip();
+}
+function setupWarnings() {
+  const w = [];
+  if (!canSave) w.push("This browser is not saving data. Don't use it for selling.");
+  if (set.shopPin === CONFIG.defaultShopPin) w.push("The shop PIN is still the starting PIN (" + CONFIG.defaultShopPin + "). Change it on PINs & Sheet.");
+  if (set.mgrPin === CONFIG.defaultManagerPin) w.push("Your manager PIN is still the starting PIN. Change it on PINs & Sheet.");
+  if (!syncOn()) w.push("Sheet sync is off. Paste the web app URL on PINs & Sheet.");
+  if (!db.restocks.length) w.push("No stock entered yet. Add the pieces on the Stock tab before the Marketplace.");
+  return w.length ? `<div class="panel" style="background:var(--pink);border-color:var(--pink)">${w.map(x => `<p><b>&bull;</b> ${esc(x)}</p>`).join("")}</div>` : "";
+}
+function sStock() {
+  const m = stockMap(), tot = STOCK.reduce((a, e) => a + m[e.sku].on, 0);
+  return `<div class="panel"><h3>Stock: ${tot} pieces</h3><p class="hint"><b>Add</b> = new pieces going on the table (from the printer). <b>Set</b> = fix the count to what's really there. Sales, returns and the girls' shelf counts update it on their own.</p></div>
+  <div class="panel"><div class="trow head"><span></span><span style="text-align:left">Item</span><span>Added</span><span>Sold</span><span>Fixes</span><span>On hand</span><span></span></div>
+  ${STOCK.map(e => { const x = m[e.sku]; return `<div class="trow">${mini(e)}<div class="nm">${esc(e.name)}<small>${e.sku} &middot; ${mp(e.price)}</small></div><span>${x.added}</span><span>${x.sold - x.back}</span><span>${x.fix > 0 ? "+" : ""}${x.fix}</span><span class="onh">${x.on}</span>
+  <span class="acts"><button class="sb ok" data-act="madd" data-sku="${e.sku}">Add</button><button class="sb" data-act="mset" data-sku="${e.sku}">Set</button></span></div>`; }).join("")}</div>
+  <div class="panel"><h3>Recent stock changes</h3>${db.restocks.slice().reverse().slice(0, 15).map(r => `<p>+${r.qty} ${esc(r.label)} <span class="hint">&middot; ${esc(fmtDate(r.date))} ${fmtTime(r.time)}</span></p>`).join("") || '<p class="hint">None yet.</p>'}</div>`;
+}
+function sDays() {
+  const d = dayOpen(), L = db.days.filter(x => x.closedAt).slice().reverse();
+  return `<div class="panel"><h3>Register</h3><p>${d ? "Open since " + esc(fmtDate(d.date)) + " " + fmtTime(d.openedAt) + ", started with " + mp(d.float) + "." : "Closed."}</p>
+  <div class="row">${d ? '<button class="btn" data-act="dtoday">Today so far</button><button class="btn go" data-act="close-start">Close register</button>' : '<button class="btn go" data-act="open-start">Open register</button>'}</div></div>
+  <div class="panel"><h3>End-of-day reports</h3>${L.map(x => `<button class="dayb" data-act="dayview" data-id="${x.id}"><b>Day #${x.no} &middot; ${esc(fmtDate(x.date))}</b> &nbsp;${drawerChip(x.diff)}<small>${x.summary.sales} sales &middot; ${mp(x.summary.net)} earned &middot; shelf: ${x.shelfMissing || 0} missing, ${x.shelfExtra || 0} extra</small></button>`).join("") || '<p class="hint">None yet.</p>'}</div>`;
+}
+function sSettings() {
+  const n = unsent().length;
+  return `<div class="panel"><h3>Shop PIN (the girls)</h3><label class="fld">New 4-digit shop PIN<input id="f-shop" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="&bull;&bull;&bull;&bull;"></label><button class="btn go" data-act="saveshop">Save shop PIN</button></div>
+  <div class="panel"><h3>Manager PIN (you)</h3><label class="fld">New 4-digit manager PIN<input id="f-m1" inputmode="numeric" maxlength="4" autocomplete="off"></label><label class="fld">Type it again<input id="f-m2" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn go" data-act="savemgr">Save manager PIN</button></div>
+  <div class="panel"><h3>Google Sheet</h3><label class="fld">Web app URL (ends in /exec)<input id="f-url" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(set.syncUrl || "")}"></label>
+  <div class="row"><button class="btn go" data-act="saveurl">Save URL</button><button class="btn" data-act="synccheck" ${syncOn() ? "" : "disabled"}>Check the Sheet</button><button class="btn" data-act="syncnow" ${syncOn() ? "" : "disabled"}>Send now</button></div>
+  <p style="margin-top:12px">${syncOn() ? (sy.busy ? "Sending&hellip;" : n ? `<b>${n}</b> records waiting to send.` : "Everything is in the Sheet.") + " Last sent: " + ago(db.lastSync) + "." : "Sync is off."}</p>
+  ${sy.err ? `<p class="err">${esc(sy.err)}</p>` : ""}${sy.check ? `<p>${sy.check.busy ? "Asking the Sheet&hellip;" : sy.check.err ? `<span class="err">${esc(sy.check.err)}</span>` : `<span class="chip ok">Connected</span> The Sheet has ${sy.check.got} records from this iPad (this iPad has sent ${sy.check.sent}).`}</p>` : ""}
+  <p class="hint">iPad ID: ${esc(db.device)}. The PINs are never sent to the Sheet.</p></div>`;
+}
+function sBackup() {
+  return `<div class="panel"><h3>Backup</h3><p>Everything on this iPad: sales, returns, stock, shelf counts and day reports (${db.sales.length} sales).</p><div class="row"><button class="btn pink" data-act="backup">Download backup</button><button class="btn" data-act="restorepick">Restore a backup</button></div><input type="file" id="restorefile" accept=".json,application/json" style="display:none"></div>
+  <div class="panel"><h3>Clear test data</h3><p>Deletes test sales, returns, register days and closing counts, and starts numbering from 1 again. <b>Keeps your stock adds and Set fixes</b>, so stock goes back to what you entered.</p>
+  <p class="hint">Test rows already in the Google Sheet stay there. Clear them with the Clicker Cafe menu in the Sheet &rsaquo; Clear sales data.</p><button class="btn bad" data-act="cleartest">Clear test data</button></div>`;
+}
+function backup() {
+  const m = stockMap(), now = new Date();
+  const data = { app: "clicker-cafe-booth", schema: 2, exportedAt: now.toISOString(), stock: STOCK.map(e => ({ sku: e.sku, name: e.name, price: e.price, ...m[e.sku] })), ...db };
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = "register-backup-" + localDate(now) + ".json"; document.body.appendChild(a); a.click(); a.remove();
+}
+function restoreFrom(text) {
+  let d; try { d = JSON.parse(text); } catch (e) { toast("That isn't a register backup."); return; }
+  if (!d || d.app !== "clicker-cafe-booth" || !Array.isArray(d.sales)) { toast("That isn't a register backup."); return; }
+  ask("Replace everything on this iPad with the backup from " + (d.exportedAt ? fmtDate(localDate(new Date(d.exportedAt))) : "?") + " (" + d.sales.length + " sales)?", "Restore", () => {
+    const s = blank(); ["sales", "returns", "restocks", "counts", "days"].forEach(k => s[k] = Array.isArray(d[k]) ? d[k] : []);
+    s.device = d.device || s.device; s.n = Object.assign(s.n, d.n || {}); s.sent = {};
+    db = s; save(); closeModal(); render(); toast("Backup restored");
+  });
+}
+
+/* ============================================================
+   GOOGLE SHEET SYNC: records are saved on the iPad first, then copied.
+   A record counts as sent only after the Sheet says it has it, so wifi
+   drops never lose anything. Duplicates are skipped by the Sheet.
+   ============================================================ */
+const syncOn = () => /^https:\/\//.test(set.syncUrl || "");
+const KINDS = ["sales", "returns", "restocks", "counts", "days"];
+let sy = { busy: false, err: null, check: null, timer: null };
+function unsent() { const out = []; KINDS.forEach(k => db[k].forEach(r => { if (r.id && !db.sent[r.id] && !db.bad[r.id] && (k !== "days" || r.closedAt)) out.push({ type: k, r }); })); return out; }
+function outgoing(x) {
+  const o = { type: x.type, ...x.r };
+  if (x.type === "days") { const s = o.summary || {}; delete o.summary; Object.assign(o, { sales: s.sales, itemsSold: s.itemsSold, taken: s.taken, returns: s.returns, refunds: s.refunds, net: s.net, best: s.best }); }
+  return o;
+}
+async function sheetCall(params, body) {
+  const ctl = typeof AbortController === "function" ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 25000);
+  try {
+    const url = set.syncUrl + (params ? (set.syncUrl.includes("?") ? "&" : "?") + params : "");
+    const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), redirect: "follow", signal: ctl && ctl.signal } : { redirect: "follow", signal: ctl && ctl.signal });
+    const txt = await r.text(); let j;
+    try { j = JSON.parse(txt); } catch (e) { throw new Error("The Sheet sent back something unexpected. Check the URL ends in /exec and access is set to Anyone."); }
+    if (!j.ok) throw new Error(j.error === "bad key" ? "The Sheet didn't accept the key. SECRET in the script must match the key in the register file." : (j.error || "The Sheet said no."));
+    return j;
+  } catch (e) {
+    if (e && e.name === "AbortError") throw new Error("The Sheet took too long to answer.");
+    if (e instanceof TypeError) throw new Error(navigator.onLine === false ? "No wifi right now." : "Couldn't reach the Sheet.");
+    throw e;
+  } finally { t && clearTimeout(t); }
+}
+function syncSoon() { if (!syncOn()) return; clearTimeout(sy.timer); sy.timer = setTimeout(syncNow, 1500); }
+async function syncNow() {
+  if (!syncOn() || sy.busy) return;
+  const q = unsent(); if (!q.length) { sy.err = null; drawChip(); return; }
+  sy.busy = true; drawChip();
+  try {
+    for (let i = 0; i < q.length; i += 40) {
+      const res = await sheetCall(null, { key: CONFIG.sync.key, device: db.device, records: q.slice(i, i + 40).map(outgoing) });
+      [...(res.saved || []), ...(res.dup || [])].forEach(id => db.sent[id] = 1); (res.bad || []).forEach(id => db.bad[id] = 1);
+      db.lastSync = new Date().toISOString(); persist();
+    }
+    sy.err = null;
+  } catch (e) { sy.err = e.message || "Couldn't reach the Sheet."; }
+  sy.busy = false; persist(); drawChip(); if (view === "setup" && stab === "settings" && !$("#modal").classList.contains("show")) showSetup();
+}
+async function checkSheet() {
+  sy.check = { busy: true }; showSetup();
+  try { const j = await sheetCall("action=ping&key=" + encodeURIComponent(CONFIG.sync.key) + "&device=" + encodeURIComponent(db.device)); sy.check = { got: j.received, sent: Object.keys(db.sent).length }; }
+  catch (e) { sy.check = { err: e.message }; }
+  if (view === "setup") showSetup();
+}
+const ago = t => { if (!t) return "never"; const s = Math.round((Date.now() - new Date(t)) / 1000); return s < 60 ? "just now" : s < 3600 ? Math.round(s / 60) + " min ago" : fmtTime(t); };
+function drawChip() {
+  const c = $("#syncchip"); if (!c) return;
+  if (!syncOn()) { c.innerHTML = view === "setup" ? '<span class="chipsync wait">Sheet off</span>' : ""; return; }
+  const n = unsent().length;
+  c.innerHTML = sy.busy ? '<span class="chipsync busy">Saving&hellip;</span>' : !n ? '<span class="chipsync ok">&#10003; Saved</span>' : `<span class="chipsync wait">${n} waiting for wifi</span>`;
+}
+setInterval(syncNow, Math.max(10, CONFIG.sync.everySeconds) * 1000);
+window.addEventListener("online", syncNow);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncNow(); if (view === "sale" && $("#grid")) showSale(); } });
+setTimeout(syncNow, 800);
+
+/* ============================================================
+   one tap handler for everything
+   ============================================================ */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const d = b.dataset, a = d.act;
+  /* sign in */
+  if (a === "key") { if (pin.length < 4) { pin += d.d; dots(); $("#pinmsg").textContent = ""; if (pin.length === 4) setTimeout(tryPin, 120); } }
+  else if (a === "pbk") { pin = pin.slice(0, -1); dots(); }
+  else if (a === "pclr") { pin = ""; dots(); }
+  else if (a === "lock") { const out = () => { cart = {}; go("lock"); }; cartCount() ? ask("Lock the register? The open order will be cleared.", "Lock it", out) : out(); }
+  else if (a === "help") helpModal();
+  else if (a === "print") window.print();
+  else if (a === "close") closeModal();
+  else if (a === "yes") { const f = pending; pending = null; f && f(); }
+  /* open */
+  else if (a === "open-start") openDay();
+  /* sale */
+  else if (a === "tile") { if (staleDay()) { toast("Close the old day first."); return; } d.id === "MUG" ? mugPicker() : addSku(STOCK.find(e => e.tile === d.id).sku); }
+  else if (a === "mug") addSku(d.sku);
+  else if (a === "inc") { cart[d.k] = Math.min(99, cart[d.k] + 1); drawSale(); }
+  else if (a === "dec") { if (--cart[d.k] <= 0) delete cart[d.k]; drawSale(); }
+  else if (a === "clear") ask("Clear this whole order?", "Clear it", () => { cart = {}; closeModal(); drawSale(); });
+  else if (a === "charge") { tender = ""; payScreen(); }
+  else if (a === "tkey") { if (tender.length < 3) { tender = (tender + d.d).replace(/^0+/, ""); payScreen(); } }
+  else if (a === "tbk") { tender = tender.slice(0, -1); payScreen(); }
+  else if (a === "tclr") { tender = ""; payScreen(); }
+  else if (a === "exact") { tender = String(total()); payScreen(); }
+  else if (a === "setpay") { tender = d.n; payScreen(); }
+  else if (a === "paid") completeSale();
+  /* number pad */
+  else if (a === "nkey") { if (nm.fresh) { nm.v = ""; nm.fresh = false; } if (nm.v.length < 4) { nm.v = (nm.v + d.d).replace(/^0+(?=\d)/, ""); drawNum(); } }
+  else if (a === "nbk") { nm.fresh = false; nm.v = nm.v.slice(0, -1); drawNum(); }
+  else if (a === "nclr") { nm.v = ""; drawNum(); }
+  else if (a === "nclose") { const f = nm && nm.cancel; nm = null; if (f) f(); else { cl = null; closeModal(); } }
+  else if (a === "nok") { const f = nm.cb, v = parseInt(nm.v, 10); nm = null; closeModal(); f(v); }
+  /* return */
+  else if (a === "return") startReturn();
+  else if (a === "rsale") { rt.sale = db.sales.find(s => s.id === d.id); rt.picks = {}; rt.step = "items"; drawReturn(); }
+  else if (a === "rnosale") { rt.sale = null; rt.picks = {}; rt.step = "items"; drawReturn(); }
+  else if (a === "rinc") { const l = retLines().find(x => x.sku === d.k); rt.picks[d.k] = Math.min(l.max, (rt.picks[d.k] || 0) + 1); drawReturn(); }
+  else if (a === "rdec") { rt.picks[d.k] = Math.max(0, (rt.picks[d.k] || 0) - 1); drawReturn(); }
+  else if (a === "rnext") { rt.step = "reason"; drawReturn(); }
+  else if (a === "rback") { rt.step = rt.step === "reason" ? "items" : "find"; drawReturn(); }
+  else if (a === "rreason") { rt.reason = d.id; drawReturn(); }
+  else if (a === "rdone") finishReturn();
+  /* dashboard */
+  else if (a === "dash") { dtab = "today"; go("dash"); }
+  else if (a === "dtab") { dtab = d.k; showDash(); }
+  else if (a === "back") go(dayOpen() ? "sale" : "closed");
+  else if (a === "dayview") viewDay(d.id);
+  else if (a === "dtoday") { const dd = dayOpen(); if (dd) openModal(`<h3>Today so far</h3>${salesBlock(daySummary(dd))}<div class="row"><button class="btn go" data-act="close">Done</button></div>`, true); }
+  /* close */
+  else if (a === "close-start") closeStart();
+  else if (a === "dreason") { cl.reason = d.id; drawClose(); }
+  else if (a === "drecount") drawerCount();
+  else if (a === "dnext") { cl.step = "shelf"; drawClose(); }
+  else if (a === "smatch") { cl.shelf[d.sku] = { c: stockMap()[d.sku].on, reason: null }; drawClose(); }
+  else if (a === "sall") { const m = stockMap(); STOCK.forEach(e => { if (!cl.shelf[e.sku]) cl.shelf[e.sku] = { c: m[e.sku].on, reason: null }; }); drawClose(); }
+  else if (a === "sundo") { delete cl.shelf[d.sku]; drawClose(); }
+  else if (a === "sdiff") { const sku = d.sku, exp = stockMap()[sku].on; numModal(ent(sku).name, "The register says " + exp + ". How many are really on the table?", null, v => { cl.shelf[sku] = { c: v, reason: null }; drawClose(); }, "OK", drawClose); }
+  else if (a === "sreason") { cl.shelf[d.sku].reason = d.id; drawClose(); }
+  else if (a === "sback") { cl.step = "drawer2"; drawClose(); }
+  else if (a === "sfinish") commitClose();
+  else if (a === "closed-done") { closeModal(); go(mgr ? "setup" : "lock"); }
+  /* setup */
+  else if (a === "stab") { stab = d.k; showSetup(); $(".body").scrollTop = 0; }
+  else if (a === "madd") { const sku = d.sku; numModal("Add: " + ent(sku).name, "How many new pieces are going on the table?", null, v => { if (v > 0) { const now = new Date(); db.restocks.push({ id: uid("RS"), time: now.toISOString(), date: localDate(now), device: db.device, by: "SVP of Printing", sku, label: ent(sku).name, qty: v }); save(); toast(v + " added"); } showSetup(); }, "Add"); }
+  else if (a === "mset") { const sku = d.sku, exp = stockMap()[sku].on; numModal("Set: " + ent(sku).name, "The register says " + exp + ". How many are really there?", null, v => { if (v !== exp) { const now = new Date();
+      db.counts.push({ id: uid("C"), no: nextNo("count"), time: now.toISOString(), date: localDate(now), device: db.device, day: null, source: "setup", by: "SVP of Printing", rows: [{ sku, label: ent(sku).name, expected: exp, counted: v, diff: v - exp, reason: "setup", reasonLabel: "Fixed in Setup" }] }); save(); toast("Stock set to " + v); } showSetup(); }, "Set"); }
+  else if (a === "saveshop") { const v = ($("#f-shop").value || "").trim(); if (!/^\d{4}$/.test(v)) toast("The PIN must be exactly 4 numbers."); else if (v === set.mgrPin) toast("Use a different PIN from yours."); else { set.shopPin = v; saveSettings(); showSetup(); toast("Shop PIN saved"); } }
+  else if (a === "savemgr") { const v = ($("#f-m1").value || "").trim(), v2 = ($("#f-m2").value || "").trim(); if (!/^\d{4}$/.test(v)) toast("The PIN must be exactly 4 numbers."); else if (v !== v2) toast("The two PINs don't match."); else if (v === set.shopPin) toast("Use a different PIN from the shop PIN."); else { set.mgrPin = v; saveSettings(); showSetup(); toast("Manager PIN saved"); } }
+  else if (a === "saveurl") { const v = ($("#f-url").value || "").trim(); if (v && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(v)) { toast("That doesn't look like a web app URL (it ends in /exec)."); return; } set.syncUrl = v; saveSettings(); sy.err = null; sy.check = null; showSetup(); toast(v ? "Saved. Sending now." : "Sync turned off"); syncSoon(); }
+  else if (a === "syncnow") syncNow();
+  else if (a === "synccheck") checkSheet();
+  else if (a === "backup") backup();
+  else if (a === "restorepick") { const f = $("#restorefile"); if (f) { f.value = ""; f.click(); } }
+  else if (a === "cleartest") ask("Delete all test sales, returns, days and closing counts on this iPad?", "Delete test data", () => {
+    db.sales = []; db.returns = []; db.days = []; db.counts = db.counts.filter(c => c.source === "setup"); db.n.sale = 1; db.n.ret = 1; db.n.day = 1; save(); closeModal(); showSetup(); toast("Test data cleared"); }, "Download a backup first if you want to keep any of it.");
+});
+document.addEventListener("change", e => { if (e.target.id === "restorefile" && e.target.files && e.target.files[0]) { const r = new FileReader(); r.onload = () => restoreFrom(String(r.result)); r.readAsText(e.target.files[0]); } });
+render();
+</script>
+</body>
+</html>
